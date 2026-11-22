@@ -158,8 +158,26 @@ dsh plugin --profile <profile> add "file:D:/path/to/dsh-handoff-doc"
 
 | 本插件 | 目标 DSH | 说明 |
 | --- | --- | --- |
+| `0.3.1` | `0.2.2-rc.5` | 在 rc.5 上逐项复核宿主契约（见下）；行为与 0.3.0 一致 |
 | `0.3.0` | `0.2.2-rc.1` | 会话投影改走 `sessionProjections.snapshot()`（当前读口），旧的 `stateOf()` 仅作回退 |
 | `0.2.0` | `0.2.0-rc.2` | 只读 `stateOf()`（原始态），需自行推导 `projectedTokens` |
+
+### 0.2.2-rc.5 复核结果
+
+rc.1 → rc.5 之间本插件依赖的宿主契约**没有破坏性变更**，逐项核对如下（均按 rc.5 打出的包源码确认）：
+
+| 契约 | rc.5 状态 |
+| --- | --- |
+| `sessionProjections.snapshot()` / `stateOf()` | 两个读口都在；`stateOf()` 仍标弃用，本插件优先 `snapshot()`，不触发告警 |
+| `contextPressure` / `tokenUsage` / `userQuestions` 的 wire 视图 | 形状与 rc.1 一致（`projectedTokens` 仍由宿主算好） |
+| `session.snapshotEvents()` / `ownEvents()` / `requestContext()` | 都在，前两者仍标弃用（同步读事件被禁），本插件按兼容路径使用 |
+| `agent/pre-step` waterfall | 参数仍是 `(payload, next)`，`payload.agent/messages` 不变 |
+| `session/event` / `session/disposed` | 仍以 `(Session, event)` 形态分发，`Session.id` 可取 |
+| `agent.followup()/inject()/whenIdle()/status` | 签名不变，`followup` 仍收 `UserMessage` |
+| `sessionController.create()/selectModel()` | 签名不变，仍是 `cwd` 与 `workspaceId` 二选一 |
+| `commands.register()`、`webServer.register()` | 不变 |
+| `permissionPresets` / `approval` / `planMode` / `agentPresets` / `workspaceRegistry` / `compaction.compactNow` / `configEditor` | 方法签名全部不变 |
+| 客户端 `slots.inject/register`、`configForms.whileServed`、`settings.section`、`plugins.row.config` | 全部仍在 |
 
 ### 0.2.2 的投影读口变化
 

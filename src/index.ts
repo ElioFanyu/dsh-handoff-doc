@@ -1474,7 +1474,7 @@ export function versionOf(facts: {
  * invisible in normal use — the document still renders, it just misattributes
  * itself — so `tests/unit/version.spec.ts` asserts the two stay equal.
  */
-export const PLUGIN_VERSION = '0.3.0'
+export const PLUGIN_VERSION = '0.3.1'
 
 /** Map the session-side pending-input fact onto the document's own shape. */
 export function toDocPending(pending: PendingInput): {
