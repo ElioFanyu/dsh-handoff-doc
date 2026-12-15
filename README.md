@@ -158,9 +158,24 @@ dsh plugin --profile <profile> add "file:D:/path/to/dsh-handoff-doc"
 
 | 本插件 | 目标 DSH | 说明 |
 | --- | --- | --- |
+| `0.3.2` | `0.3.0-rc.2` | 0.3 的命名路由默认 `auth: 'required'`，本插件的交接文档取用路由显式声明 `anonymous`；peer 上界抬到 `<0.4.0-0` |
 | `0.3.1` | `0.2.2-rc.5` | 在 rc.5 上逐项复核宿主契约（见下）；行为与 0.3.0 一致 |
 | `0.3.0` | `0.2.2-rc.1` | 会话投影改走 `sessionProjections.snapshot()`（当前读口），旧的 `stateOf()` 仅作回退 |
 | `0.2.0` | `0.2.0-rc.2` | 只读 `stateOf()`（原始态），需自行推导 `projectedTokens` |
+
+### 0.3.0-rc.2 复核结果
+
+rc.1 → rc.2 之间 DSH 只动了 Computer use（bundle 退休、原生构建目录搬迁），与本插件无关；
+本插件依赖的契约仍然成立：
+
+| 契约 | rc.2 状态 |
+| --- | --- |
+| `commands.register()` / `CommandDefinition.handler` | 不变；`handler(invocation)` 仍带 `agent` 与 `rawInput` |
+| `sessions.get()` / `Session.header` | 不变（`header.cwd` 仍在） |
+| `tokenMeter.measure(session).surfaceTokens` | 不变 |
+| `sessionProjections.snapshot()` | 不变 |
+| `webServer.register({ kind, path, handler })` | 不变，但**命名路由默认 `auth: 'required'`**，所以本插件的路由显式写了 `auth: 'anonymous'` |
+| 客户端 `settings.section` / `plugins.row.config`（keyed）/ `inject` / `priority` | 全部仍在；`dsh.client.immediately: true` 让它即时加载 |
 
 ### 0.2.2-rc.5 复核结果
 
