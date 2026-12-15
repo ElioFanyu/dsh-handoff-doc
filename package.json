@@ -1,6 +1,6 @@
 {
   "name": "dsh-handoff-doc",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Hands a long session over as a document, not a message: at a step boundary the session writes one HANDOFF.md snapshot with an expiry, the old one is archived, and the new session gets a short pointer.",
   "type": "module",
   "engines": {
@@ -41,7 +41,7 @@
   "license": "MIT",
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.2",
-    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.2-0 <0.3.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.2-0 <0.4.0-0",
     "@deepseek-ai/schemastery": "^3.18.2"
   },
   "devDependencies": {
@@ -64,6 +64,7 @@
     },
     "client": {
       "platform": "web",
+      "immediately": true,
       "inject": [
         "@deepseek-ai/dsh-client-ui-renderer",
         "@deepseek-ai/dsh-client-ui-slots",

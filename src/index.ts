@@ -1044,7 +1044,10 @@ export function apply(ctx: Context, config: ConfigShape): void {
         }
       }
 
-      return webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, handler })
+      // 0.3 起命名路由默认 auth: 'required'（要浏览器登录 cookie）。这条路由把
+      // 生成好的交接文档交给页面取用，0.2 时代本就没有 HTTP 层认证，服务器又只绑
+      // 回环，因此显式声明 anonymous，保持原有行为。
+      return webServer.register({ kind: 'prefix', path: ROUTE_PREFIX, auth: 'anonymous', handler })
     })
 
     // ---- teardown ---------------------------------------------------------
